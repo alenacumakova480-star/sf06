@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUCODE_OS</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      background: #0d150e;
+      color: #a7f28a;
+      font: 18px system-ui, sans-serif;
+    }
+    main { width: min(100%, 360px); }
+    form { display: grid; gap: 12px; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px;
+      border: 1px solid #557755;
+      border-radius: 10px;
+      font: inherit;
+    }
+    input { background: #182419; color: #fff; }
+    button { background: #a7f28a; color: #0d150e; font-weight: bold; }
+    #result { min-height: 1.5em; }
+    #result[data-state="error"] { color: #ff9a9a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RUCODE_OS</h1>
+    <form id="game">
+      <label for="code">Введите код из задания</label>
+      <input id="code" type="text" inputmode="numeric" autocomplete="off" required>
+      <button type="submit">Проверить</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+
+  <script>
+    const correctCode = '24';
+    const form = document.querySelector('#game');
+    const code = document.querySelector('#code');
+    const result = document.querySelector('#result');
+
+    window.Telegram?.WebApp?.ready();
+    window.Telegram?.WebApp?.expand();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const isCorrect = code.value.trim() === correctCode;
+      result.textContent = isCorrect ? 'Доступ открыт' : 'Попробуй ещё раз';
+      result.dataset.state = isCorrect ? 'success' : 'error';
+    });
+
+    code.addEventListener('input', () => {
+      result.textContent = '';
+    });
+  </script>
+</body>
+</html>
